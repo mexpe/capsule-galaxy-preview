@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: mexpe/automation-game-framework
-          ref: 03264e4d5bd3d52cbc83b3f68a86227a7cf983d7
+          ref: 2a73a6d5d4d687f221f5daf0543149795bb7bee4
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -32,9 +32,9 @@ jobs:
           mkdir -p preview/games/space
           cp -a games/space/. preview/games/space/
           cp -a core preview/core
-          printf '%s\n' '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=games/space/?v=capsule.mp1.1"><a href="games/space/">Apri Capsule Galaxy</a>' > preview/index.html
-          sed -i 's/0.25.6-capsule.1/0.25.6-capsule.mp1.1/g' preview/games/space/index.html
-          printf '%s\n' '<script type="module" src="./multiplayer.js?v=0.1.1"></script>' >> preview/games/space/index.html
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=games/space/?v=capsule.mp2"><a href="games/space/">Apri Capsule Galaxy</a>' > preview/index.html
+          sed -i 's/0.25.6-capsule.1/0.25.6-capsule.mp2/g' preview/games/space/index.html
+          printf '%s\n' '<script type="module" src="./multiplayer.js?v=0.2.0"></script>' >> preview/games/space/index.html
           test -f preview/games/space/multiplayer.js
           test -f preview/core/actions.js
           test -f preview/games/space/renderer.js
