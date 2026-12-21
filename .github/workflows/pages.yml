@@ -1,0 +1,38 @@
+name: Capsule Galaxy preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: mexpe/automation-game-framework
+          ref: 4aa54814b01254d8b022a9ef8e1ae480490599ce
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check games/space/renderer.js
+      - run: npm test
+      - run: |
+          mkdir -p preview
+          cp -a games/space/. preview/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: preview
+      - uses: actions/deploy-pages@v4
+        id: deployment
