@@ -28,8 +28,13 @@ jobs:
       - run: node --check games/space/renderer.js
       - run: npm test
       - run: |
-          mkdir -p preview
-          cp -a games/space/. preview/
+          mkdir -p preview/games/space
+          cp -a games/space/. preview/games/space/
+          cp -a core preview/core
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=games/space/?v=capsule.2"><a href="games/space/">Apri Capsule Galaxy</a>' > preview/index.html
+          sed -i 's/0.25.6-capsule.1/0.25.6-capsule.2/g' preview/games/space/index.html
+          test -f preview/core/actions.js
+          test -f preview/games/space/renderer.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
