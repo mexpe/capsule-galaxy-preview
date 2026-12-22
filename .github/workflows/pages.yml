@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: mexpe/automation-game-framework
-          ref: 87a780c30f5ff90b4d59539c27b361f3b96b1a1a
+          ref: 5b69c289338b63d32801f29ada162241c4753cb2
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -32,8 +32,8 @@ jobs:
           mkdir -p preview/games/space
           cp -a games/space/. preview/games/space/
           cp -a core preview/core
-          printf '%s\n' '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=games/space/?v=capsule.mp7"><a href="games/space/">Apri Capsule Galaxy</a>' > preview/index.html
-          sed -i 's/0.25.6-capsule.1/0.25.6-capsule.mp7/g' preview/games/space/index.html
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=games/space/?v=capsule.mp7.1"><a href="games/space/">Apri Capsule Galaxy</a>' > preview/index.html
+          sed -i 's/0.25.6-capsule.1/0.25.6-capsule.mp7.1/g' preview/games/space/index.html
           printf '%s\n' '<script type="module" src="./multiplayer.js?v=0.7.0"></script>' >> preview/games/space/index.html
           test -f preview/games/space/multiplayer.js
           test -f preview/core/actions.js
