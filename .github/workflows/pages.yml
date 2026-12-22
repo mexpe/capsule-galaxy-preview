@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: mexpe/automation-game-framework
-          ref: b0b5bd0f88fdc42aa54f9ff7e54d6d735d27d3d6
+          ref: 722595832c2920153c3510641ac0320c0923648a
           path: seamless-source
           persist-credentials: false
       - run: |
@@ -53,7 +53,7 @@ jobs:
           mkdir -p preview/seamless/games/space
           cp -a seamless-source/games/space/. preview/seamless/games/space/
           cp -a seamless-source/core preview/seamless/core
-          sed -i 's/0.25.6/0.25.6-exp0.6/g' preview/seamless/games/space/index.html
+          sed -i 's/0.25.6/0.25.6-exp0.6.1/g' preview/seamless/games/space/index.html
           sed -i 's/spatial.js?v=0.3/spatial.js?v=0.3.1/g' preview/seamless/games/space/renderer.js
           test -f preview/seamless/core/actions.js
       - uses: actions/configure-pages@v5
