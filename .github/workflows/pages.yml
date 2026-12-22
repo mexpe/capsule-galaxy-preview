@@ -38,6 +38,18 @@ jobs:
           test -f preview/games/space/multiplayer.js
           test -f preview/core/actions.js
           test -f preview/games/space/renderer.js
+      - uses: actions/checkout@v4
+        with:
+          repository: mexpe/automation-game-framework
+          ref: a19e25ea2668204fd4cc7acfb6d42ed39e4ac716
+          path: seamless-source
+          persist-credentials: false
+      - run: |
+          node --check seamless-source/games/space/renderer.js
+          mkdir -p preview/seamless/games/space
+          cp -a seamless-source/games/space/. preview/seamless/games/space/
+          cp -a seamless-source/core preview/seamless/core
+          test -f preview/seamless/core/actions.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
