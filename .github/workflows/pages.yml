@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: mexpe/automation-game-framework
-          ref: a19e25ea2668204fd4cc7acfb6d42ed39e4ac716
+          ref: 45d691155fc4c734b68bc1a60897890b25f1f18f
           path: seamless-source
           persist-credentials: false
       - run: |
